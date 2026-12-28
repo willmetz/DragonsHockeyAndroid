@@ -48,7 +48,11 @@ class SeasonStatsViewModel @Inject constructor(seasonStatRepository: SeasonStatR
                         orderStatsForDisplay(buildSeasonStats(stats.seasonStats, roster.players))
                     )
 
-                    SeasonStatsResult.NoResults -> SeasonStatScreenState.NoDataAvailable
+                    SeasonStatsResult.NoResults -> {
+                        SeasonStatScreenState.OnDataReady(
+                            orderStatsForDisplay(buildSeasonStats(listOf(), roster.players))
+                        )
+                    }
                 }
             }else{
                 SeasonStatScreenState.OnError("Oops, looks like there was an issue.  Check back later")
@@ -59,6 +63,8 @@ class SeasonStatsViewModel @Inject constructor(seasonStatRepository: SeasonStatR
     data class LocalStatInfo(var goals: Int, var assists: Int, var gamesPlayed: Int, var pim: Int, var goalsAgainst: Int, var shutouts: Int){
         fun points() = goals + assists
     }
+
+
     private fun buildSeasonStats(gameStats: List<GameStats>, roster: List<Player>) : List<PlayerData>{
 
         val seasonStats = mutableListOf<PlayerData>()
