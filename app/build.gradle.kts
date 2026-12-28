@@ -17,8 +17,8 @@ android {
         applicationId = "com.slapshotapps.dragonshockey"
         minSdk = 29
         targetSdk = 36
-        versionCode = 43
-        versionName = "4.2"
+        versionCode = 44
+        versionName = "4.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
